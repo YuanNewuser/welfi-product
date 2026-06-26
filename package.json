@@ -1,0 +1,35 @@
+{
+  "name": "welfi-product",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full-stack Welfi welfare-token product using Hedera Token Service and Hedera Smart Contract Service.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --watch apps/api/src/server.js",
+    "dev:web": "vite apps/web --host 127.0.0.1",
+    "start:api": "node apps/api/src/server.js",
+    "contracts:compile": "hardhat compile",
+    "contracts:test": "hardhat test",
+    "contracts:deploy": "hardhat run contracts/scripts/deploy.js --network hederaTestnet"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "^2.65.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.13.5",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "concurrently": "^9.1.2",
+    "hardhat": "^2.22.17",
+    "vite": "^6.0.7"
+  }
+}
